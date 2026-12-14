@@ -5,7 +5,7 @@ from pathlib import Path
 
 from playpen.agents import ClemAgent, ClemObservation
 
-PROMPT_DIR = Path("/home/users/mmanina/project/mmanina/MSc_thesis/self_refine")
+PROMPT_DIR = Path(r"C:\Users\white\Desktop\MSc_thesis\self_refine")
 
 FEEDBACK_PROMPT = (PROMPT_DIR / "feedback_prompt.txt").read_text(encoding="utf-8")
 REFINEMENT_PROMPT = (PROMPT_DIR / "refinement_prompt.txt").read_text(encoding="utf-8")

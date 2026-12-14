@@ -125,7 +125,7 @@ def collect_aborts(root_dir):
             content = str(a["content"]).strip()
             if not content or content.lower() in GENERIC:
                 continue                                      # skip the content-free markers
-            if a["type"] == "metadata" and not content.startswith("Error:"):
+            if a["type"] == "metadata" and " = " in content.splitlines()[0]:
                 continue                                      # skip wordle's turn-stats lines
             if a["type"] in CAUSES:
                 gm_reason = content[:300]        
@@ -216,9 +216,13 @@ def plot_causes_by_game_model(df_aborts, df_outcomes, out_path):
         FORMAT = {"The response should contain the 'guess:' keyword exactly once.",
             "The guess should be a single word and should only contain letters.",
             "Invalid grid format","Abort: invalid format in probing.",
-            'proposal does not start with "proposal:"',"rambling error",
+            'proposal does not start with "proposal:"',"rambling error","prefix error",
             "proposal does not include number/name pairs", "clue contains spaces",
-            "target appears more than once in utterance","guess appears more than once in utterance"     }
+            "target appears more than once in utterance","guess appears more than once in utterance",
+            "proposal must include every item type only once","proposal must include only valid item types",
+            "The response should always start with the keyword 'explanation:'",
+            "The response should always start with the keyword 'guess:'",
+            "The response should contain the 'agreement:' keyword exactly once."   }
         CAT_ORDER  = ["format", "rule", "unclassified"]
         CAT_COLORS = {"format": "#2a78d6", "rule": "#eb6834", "unclassified": "#b9bcc2"}
         GAME_GROUPS = {

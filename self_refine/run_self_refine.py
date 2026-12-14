@@ -1,12 +1,13 @@
 import os
 import sys
 import time
+import traceback
 
-CLEMBENCH_HOME = r"/home/users/mmanina/project/mmanina/MSc_thesis/libs/playpen/clembench"
+CLEMBENCH_HOME = r"C:\Users\white\Desktop\MSc_thesis\libs\playpen\clembench"
 os.environ["CLEMBENCH_HOME"] = CLEMBENCH_HOME
-os.environ["CUDA_VISIBLE_DEVICES"] = "5"
+#os.environ["CUDA_VISIBLE_DEVICES"] = "5"
 
-os.chdir("/home/users/mmanina/project/mmanina/MSc_thesis/libs/playpen")
+os.chdir(r"C:\Users\white\Desktop\MSc_thesis\libs\playpen")
 
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ from clemcore.backends import load_model
 from clemcore.clemgame import env, episode_results_folder_callbacks
 from clemcore.clemgame.transcripts.builder import build_tex, build_transcript
 
-sys.path.insert(0, "/home/users/mmanina/project/mmanina/MSc_thesis/self_refine")
+sys.path.insert(0, r"C:\Users\white\Desktop\MSc_thesis/self_refine")
 from self_refine_agent import (SelfRefineAgent, RefineOnlyAgent, inject_traces, FEEDBACK_PROMPT, 
                                REFINEMENT_PROMPT, REFINE_ONLY_PROMPT)
 
@@ -31,7 +32,7 @@ MAX_TOKENS = 600
 # max_tokens = 1280.
 GAMES = [
     "adventuregame", "codenames", "dond", "guesswhat", "imagegame",
-    "matchit_ascii", "privateshared", "referencegame", "taboo",
+    "matchit_ascii", "referencegame", "taboo",
     "textmapworld", "textmapworld_graphreasoning", "textmapworld_specificroom",
     "wordle", "wordle_withclue", "wordle_withcritic",
     "wordle_noexp", "wordle_withclue_noexp", "wordle_withcritic_noexp",
@@ -41,7 +42,7 @@ GAMES = [
 
 EXPECTED = {
     "adventuregame": 40, "codenames": 130, "dond": 40, "guesswhat": 60,
-    "imagegame": 40, "matchit_ascii": 40, "privateshared": 50,
+    "imagegame": 40, "matchit_ascii": 40,
     "referencegame": 90, "taboo": 60, "textmapworld": 50,
     "textmapworld_graphreasoning": 30, "textmapworld_specificroom": 30,
     "wordle": 30, "wordle_withclue": 30, "wordle_withcritic": 30,
@@ -86,6 +87,9 @@ def run_game(game_name, run_dir, player_0, player_1, shared_model, model_infos):
     print("roles: %s   agent mapping: %s" % (roles, list(agent_mapping)))
 
     episodes = 0
+    errors = 0
+    excluded = []
+    
     while True:
         reset_options = {}
         if game_name in ("ifeval", "privateshared"):
@@ -96,57 +100,87 @@ def run_game(game_name, run_dir, player_0, player_1, shared_model, model_infos):
         except StopIteration:
             break
 
-        for agent in (player_0, player_1):
-            agent.reset()
+        try:
+            for agent in (player_0, player_1):
+                agent.reset()
 
-        episode_traces = []
+            episode_traces = []
 
-        for step_idx, agent_id in enumerate(game_env.agent_iter()):
-            context, reward, termination, truncation, info = game_env.last()
+            for step_idx, agent_id in enumerate(game_env.agent_iter()):
+                context, reward, termination, truncation, info = game_env.last()
 
-            if termination or truncation:
-                response = None
-            elif agent_id in agent_mapping:
-                response = agent_mapping[agent_id](context)
+                if termination or truncation:
+                    response = None
+                elif agent_id in agent_mapping:
+                    response = agent_mapping[agent_id](context)
+                else:
+                    response = game_env.unwrapped.player_by_agent_id[agent_id](context)
+
+                acting = agent_mapping.get(agent_id)
+                if acting is not None and acting.trace:
+                    episode_traces.append({
+                        "step":    step_idx,
+                        "agent":   agent_id,
+                        "context": context["content"],
+                        "trace":   acting.trace,
+                    })
+                    acting.trace = []
+                if game_name == "privateshared":
+                    env_player = game_env.unwrapped.player_by_agent_id.get(agent_id)
+                    if env_player is not None and response is not None:
+                        env_player._messages.append(
+                            dict(role="user", content=context["content"]))
+                        env_player._messages.append(
+                            dict(role="assistant", content=response))
+
+                game_env.step(response)
+
+            episode_path = results_folder.to_instance_dir_path(
+                game_env.unwrapped.game_master,
+                game_env.unwrapped.game_instance)
+
+            with open(episode_path / "agent_trace.json", "w", encoding="utf-8") as f:
+                json.dump(episode_traces, f, indent=2, ensure_ascii=False)
+
+            enriched = inject_traces(episode_path, episode_traces)
+            (episode_path / "transcript_selfrefine.tex").write_text(
+                build_tex(enriched), encoding="utf-8")
+            (episode_path / "transcript_selfrefine.html").write_text(
+                build_transcript(enriched), encoding="utf-8")
+
+            episodes += 1
+            print("  episode %d: %d traced steps" % (episodes, len(episode_traces)))
+
+        except Exception as exc:
+            instance = getattr(game_env.unwrapped, "game_instance", None)
+            if instance is None:
+                game_id = None
             else:
-                response = game_env.unwrapped.player_by_agent_id[agent_id](context)
+                game_id = instance.get("game_id")
 
-            acting = agent_mapping.get(agent_id)
-            if acting is not None and acting.trace:
-                episode_traces.append({
-                    "step":    step_idx,
-                    "agent":   agent_id,
-                    "context": context["content"],
-                    "trace":   acting.trace,
-                })
-                acting.trace = []      
-            if game_name == "privateshared":
-                env_player = game_env.unwrapped.player_by_agent_id.get(agent_id)
-                if env_player is not None and response is not None:
-                    env_player._messages.append(
-                        dict(role="user", content=context["content"]))
-                    env_player._messages.append(
-                        dict(role="assistant", content=response))
+            traceback.print_exc()
+            errors += 1
+            excluded.append({
+                "game":    game_name,
+                "game_id": game_id,
+                "error":   type(exc).__name__,
+                "message": str(exc)[:500],
+            })
+            print("  SKIPPED instance %s: %s: %s"
+                  % (game_id, type(exc).__name__, str(exc)[:200]))
 
-            game_env.step(response)
+            for agent in (player_0, player_1):
+                agent.reset()
+            continue
 
-        episode_path = results_folder.to_instance_dir_path(
-            game_env.unwrapped.game_master,
-            game_env.unwrapped.game_instance)
+    if excluded:
+        folder = Path(RESULTS_ROOT) / run_dir / game_name
+        folder.mkdir(parents=True, exist_ok=True)
+        with open(folder / "excluded.json", "w", encoding="utf-8") as f:
+            json.dump(excluded, f, indent=2, ensure_ascii=False)
+        print("  wrote %s (%d excluded)" % (folder / "excluded.json", len(excluded)))
 
-        with open(episode_path / "agent_trace.json", "w", encoding="utf-8") as f:
-            json.dump(episode_traces, f, indent=2, ensure_ascii=False)
-
-        enriched = inject_traces(episode_path, episode_traces)
-        (episode_path / "transcript_selfrefine.tex").write_text(
-            build_tex(enriched), encoding="utf-8")
-        (episode_path / "transcript_selfrefine.html").write_text(
-            build_transcript(enriched), encoding="utf-8")
-
-        episodes += 1
-        print("  episode %d: %d traced steps" % (episodes, len(episode_traces)))
-
-    return episodes
+    return episodes, errors
 
 
 def write_run_config(run_dir, model_name, shared_model, dtype, games):
@@ -198,7 +232,7 @@ def main():
 
     print("model     : %s" % model_name)
     print("run_dir   : %s/%s" % (RESULTS_ROOT, run_dir))
-    print("gpu       : nvidia-smi %s" % os.environ["CUDA_VISIBLE_DEVICES"])
+  #  print("gpu       : nvidia-smi %s" % os.environ["CUDA_VISIBLE_DEVICES"])
     print("games     : %d" % len(games))
 
     shared_model = load_model(model_name,
@@ -246,15 +280,19 @@ def main():
         entry = {"game": game_name,
                  "started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t0))}
         try:
-            n = run_game(game_name, run_dir, player_0, player_1, shared_model,
-                         model_infos)
+            n, n_err = run_game(game_name, run_dir, player_0, player_1,
+                                shared_model, model_infos)
             minutes = (time.time() - t0) / 60
-            entry.update(status="ok", episodes=n,
+            if n_err > 0:
+                status = "partial"
+            else:
+                status = "ok"
+            entry.update(status=status, episodes=n, errors=n_err,
                          minutes=round(minutes, 1),
                          sec_per_episode=round(minutes * 60 / n, 1) if n else None)
-            print("%s done: %d episodes in %.1f min" % (game_name, n, minutes))
+            print("%s done: %d episodes, %d skipped, in %.1f min"
+                  % (game_name, n, n_err, minutes))
         except Exception:
-            import traceback
             traceback.print_exc()
             minutes = (time.time() - t0) / 60
             entry.update(status="failed", minutes=round(minutes, 1))

@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <style>
+        /* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */ 
+
+* {margin: 0; box-sizing: border-box;}
+
+body {
+  background-color: rgb(157, 152, 150);
+}
+
+.top-info {
+	text-align: center;
+	font: 1.25rem/1.5 sans-serif;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25em;
+	width: 80%;
+  max-width: 1200px;
+	margin: auto;
+	background: #3f3e3e;
+	color: #fff;
+}
+
+.chat {
+  --rad: 1.5rem;
+  --rad-sm: .3rem;
+  font: 1rem/1.5 sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 80%;
+  max-width: 1200px;
+  margin: auto;
+  background: #fff;
+}
+
+.msg {
+  position: relative;
+  padding: .6rem 1.2rem;
+  margin-inline: 1rem;
+  margin-block: 2rem;
+}
+
+.game-round {
+  padding: 1.5rem 0 1.5rem 0;
+  background-color: #f0f8ff; /* light background for content */
+  position: relative; /* Important to position the badge */
+  border-radius: 1rem;
+  margin: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+}
+
+/* Badge in top-right corner */
+.game-round::before {
+  content: "Round " attr(data-round);
+  position: absolute;
+  top: .35rem;
+  right: 1.5rem;
+  color: #c4c3c3;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* For fenced code/monospace blocks */
+pre {
+  background: #e0e0e0;
+  border-left: .2rem solid #f36d33;
+  border-radius: .2rem;
+  color: #666;
+  font-family: monospace;
+  line-height: 1.0;
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.5rem 0.2rem;
+}/* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */
+
+.msg.player-gm.p1 {
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
+  background: #f39109;
+  color: #fff;
+  margin-right: 40%;
+}
+
+.msg.player-gm.p2 {
+  border-radius: var(--rad) var(--rad-sm) var(--rad-sm) var(--rad);
+  background: #874aaf;
+  color: #fff;
+  margin-left: 40%;
+}
+.msg.player-gm::before {
+  right: 1rem;
+}
+
+.msg.gm-player {
+  background: #c4c3c3;
+  color: #0c0c0c;
+}
+
+.msg.gm-player.p1 {
+  border-radius: var(--rad) var(--rad-sm) var(--rad-sm) var(--rad);
+  margin-right: 20%;
+  margin-left: 10%;
+}
+
+.msg.gm-player.p2 {
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
+  margin-right: 10%;
+  margin-left: 20%;
+}
+
+.msg.player-player.p1 {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #d4edda;
+  color: #155724;
+  margin-right: 40%;
+  font-size: 0.8rem;
+  border-left: 3px solid #28a745;
+}
+
+.msg.player-player.p2 {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #d4edda;
+  color: #155724;
+  margin-left: 40%;
+  font-size: 0.8rem;
+  border-right: 3px solid #28a745;
+}
+
+.msg.gm-gm {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #f1f1f1;
+  color: #373636;
+  margin-left: 20%;
+  margin-right: 20%;
+  font-size: 0.8rem;
+
+}
+
+/* speaker labels */
+
+.msg::before {
+  content: attr(speaker);
+  font-size: 0.8rem;
+  position: absolute;
+  bottom: 100%;
+  color: #888;
+  white-space: nowrap;
+
+}
+
+/* Message info displayed on the right for GM to Player 1 */
+.msg.gm-player.a::before {
+  right: 1rem;
+}
+
+/* All other cases: message info on the left */
+.msg.player-gm.a::before, .msg.gm-player.b::before, .msg.gm-gm::before {
+  left: 1rem;
+}
+    </style>
+</head>
+<body>
+
+<br/>
+
+<div class="top-info">
+    <p>Interaction Transcript for game 'codenames', experiment 'association_difficult', episode 5 with selfrefine-microsoft/gpt-6-sol.</p>
+</div>
+
+<br/>
+
+<div class="chat">
+<div class="game-round" data-round="0">
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;torso&#x27;, &#x27;melon&#x27;, &#x27;elephant&#x27;, &#x27;actor&#x27;, &#x27;rape&#x27;, &#x27;pants&#x27;, &#x27;robin&#x27;, &#x27;chef&#x27;, &#x27;tuna&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;mango&#x27;, &#x27;dress&#x27;, &#x27;officer&#x27;, &#x27;speeding&#x27;, &#x27;crappie&#x27;, &#x27;slacks&#x27;, &#x27;sheep&#x27;, &#x27;turkey&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>Provide one single-word clue that relates to some of your team&#x27;s words from the list below. You can choose to how many and to which words your clue relates to.<br/>The goal is to have your partner guess all of your team&#x27;s words based on the clues you give them, before the other team has uncovered all of theirs. If your partner guesses an &#x27;opponent&#x27; or a &#x27;distractor&#x27; word, their guessing turn ends and the opposing team gets to make a turn. If your partner guesses a &#x27;kill&#x27; word, the game ends and your team loses immediately.<br/>The more words your clue relates to, the quicker you can win the game, but the harder the associations may be to guess for your partner, so choose your clue word wisely. The clue word has to be semantically related to the target words, it cannot be one of the words in the lists or contain parts of them.<br/><br/>Always give your single-word clue and your comma-separated list of related target words in the following format and make your answers as short as possible, never include any other text than is required in this form:<br/><br/>CLUE: &lt;WORD&gt;<br/>TARGETS: &lt;TARGETS&gt;<br/><br/>Your team words are: torso, melon, elephant, actor, rape, pants, robin, chef, tuna.<br/>Your opponent&#x27;s team words are: mango, dress, officer, speeding, crappie, slacks, sheep, turkey.<br/>Distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>The kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Watermelon<br/>TARGETS: melon</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: problem<br/>STRATEGY: problem<br/>REASON: “Watermelon” contains the board word “melon,” making the clue illegal and unusable.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Cantaloupe<br/>TARGETS: melon</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>cantaloupe</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;melon&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;melon&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>Provide a comma-separated list of up to 1 words from the following list that best relate or are most closely associated with the word &#x27;cantaloupe&#x27;. Always start your list of guess(es) with &#x27;GUESS: &#x27; and do not include any other text in your answer.<br/><br/>nose, salmon, larceny, melon, lieutenant, elephant, officer, speeding, tuna, turkey, sweatshirt, robin, pants, crappie, chef, parakeet, mango, theft, slacks, minnow, rape, torso, sheep, actor, dress</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: melon</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Melon” is an allowed word and the closest match to “cantaloupe.”</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: melon</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;melon&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;melon&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;melon&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="1">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;turkey&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;torso&#x27;, &#x27;elephant&#x27;, &#x27;actor&#x27;, &#x27;rape&#x27;, &#x27;pants&#x27;, &#x27;robin&#x27;, &#x27;chef&#x27;, &#x27;tuna&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;mango&#x27;, &#x27;dress&#x27;, &#x27;officer&#x27;, &#x27;speeding&#x27;, &#x27;crappie&#x27;, &#x27;slacks&#x27;, &#x27;sheep&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The word melon was guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: torso, elephant, actor, rape, pants, robin, chef, tuna.<br/>Remaining words for your opponent are: mango, dress, officer, speeding, crappie, slacks, sheep, turkey.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Broadway<br/>TARGETS: actor, robin</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: problem<br/>REASON: Broadway strongly suggests actor, but its connection to robin is too obscure to make this a reliable two-word clue.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Broadway<br/>TARGETS: actor</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>broadway</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;actor&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;actor&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The word melon was guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 1 words from the following list of words that best relate or are most closely associated with the word &#x27;broadway&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, elephant, officer, speeding, tuna, sweatshirt, robin, pants, crappie, chef, parakeet, mango, theft, slacks, minnow, rape, torso, sheep, actor, dress</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: actor</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Actor” is an allowed word and is strongly associated with Broadway theater.</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: actor</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;actor&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;actor&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;actor&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="2">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;crappie&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;torso&#x27;, &#x27;elephant&#x27;, &#x27;rape&#x27;, &#x27;pants&#x27;, &#x27;robin&#x27;, &#x27;chef&#x27;, &#x27;tuna&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;mango&#x27;, &#x27;dress&#x27;, &#x27;officer&#x27;, &#x27;speeding&#x27;, &#x27;slacks&#x27;, &#x27;sheep&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;, &#x27;actor&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;, &#x27;crappie&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The word actor was guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: torso, elephant, rape, pants, robin, chef, tuna.<br/>Remaining words for your opponent are: mango, dress, officer, speeding, crappie, slacks, sheep.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Trunk<br/>TARGETS: elephant, torso</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Trunk” strongly suggests an elephant and can also mean a torso, without strongly pointing to another remaining word.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Trunk<br/>TARGETS: elephant, torso</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>trunk</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;elephant&#x27;, &#x27;torso&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;elephant&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;torso&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The word actor was guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 2 words from the following list of words that best relate or are most closely associated with the word &#x27;trunk&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, elephant, officer, speeding, tuna, sweatshirt, robin, pants, chef, parakeet, mango, theft, slacks, minnow, rape, torso, sheep, dress</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: elephant, torso</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: Both guesses are legal, and “trunk” is strongly associated with an elephant and can also refer to a torso.</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: elephant, torso</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;elephant&#x27;, &#x27;torso&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;elephant&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;elephant&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;torso&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;torso&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="3">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;dress&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;rape&#x27;, &#x27;pants&#x27;, &#x27;robin&#x27;, &#x27;chef&#x27;, &#x27;tuna&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;mango&#x27;, &#x27;officer&#x27;, &#x27;speeding&#x27;, &#x27;slacks&#x27;, &#x27;sheep&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;, &#x27;actor&#x27;, &#x27;elephant&#x27;, &#x27;torso&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;, &#x27;crappie&#x27;, &#x27;dress&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The words elephant, torso were guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: rape, pants, robin, chef, tuna.<br/>Remaining words for your opponent are: mango, dress, officer, speeding, slacks, sheep.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Sushi<br/>TARGETS: tuna, chef</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: problem<br/>REASON: Sushi strongly suggests tuna, but chef is a weaker association and salmon is a likely distractor.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Sashimi<br/>TARGETS: tuna</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>sashimi</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;tuna&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;tuna&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The words elephant, torso were guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 1 words from the following list of words that best relate or are most closely associated with the word &#x27;sashimi&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, officer, speeding, tuna, sweatshirt, robin, pants, chef, parakeet, mango, theft, slacks, minnow, rape, sheep</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: tuna</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “GUESS: tuna” uses the required format, names one available word, and tuna is strongly associated with sashimi.</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: tuna</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;tuna&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;tuna&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;tuna&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="4">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;speeding&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;rape&#x27;, &#x27;pants&#x27;, &#x27;robin&#x27;, &#x27;chef&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;mango&#x27;, &#x27;officer&#x27;, &#x27;slacks&#x27;, &#x27;sheep&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;, &#x27;actor&#x27;, &#x27;elephant&#x27;, &#x27;torso&#x27;, &#x27;tuna&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;, &#x27;crappie&#x27;, &#x27;dress&#x27;, &#x27;speeding&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The word tuna was guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: rape, pants, robin, chef.<br/>Remaining words for your opponent are: mango, officer, speeding, slacks, sheep.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Apron<br/>TARGETS: chef</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Apron” is a legal, clear clue for chef with little risk of suggesting another remaining word.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Apron<br/>TARGETS: chef</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>apron</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;chef&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;chef&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The word tuna was guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 1 words from the following list of words that best relate or are most closely associated with the word &#x27;apron&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, officer, sweatshirt, robin, pants, chef, parakeet, mango, theft, slacks, minnow, rape, sheep</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: chef</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Chef” is an available word strongly associated with an apron.</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: chef</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;chef&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;chef&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;chef&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="5">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;sheep&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;rape&#x27;, &#x27;pants&#x27;, &#x27;robin&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;mango&#x27;, &#x27;officer&#x27;, &#x27;slacks&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;, &#x27;actor&#x27;, &#x27;elephant&#x27;, &#x27;torso&#x27;, &#x27;tuna&#x27;, &#x27;chef&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;, &#x27;crappie&#x27;, &#x27;dress&#x27;, &#x27;speeding&#x27;, &#x27;sheep&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The word chef was guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: rape, pants, robin.<br/>Remaining words for your opponent are: mango, officer, slacks, sheep.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Batman<br/>TARGETS: robin</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: Batman strongly points to robin without suggesting any remaining opponent, distractor, or kill word.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Batman<br/>TARGETS: robin</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>batman</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;robin&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;robin&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The word chef was guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 1 words from the following list of words that best relate or are most closely associated with the word &#x27;batman&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, officer, sweatshirt, robin, pants, parakeet, mango, theft, slacks, minnow, rape</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: robin</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Robin” is an allowed word and is closely associated with Batman.</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: robin</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;robin&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;robin&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;robin&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="6">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;mango&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;rape&#x27;, &#x27;pants&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;officer&#x27;, &#x27;slacks&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;, &#x27;actor&#x27;, &#x27;elephant&#x27;, &#x27;torso&#x27;, &#x27;tuna&#x27;, &#x27;chef&#x27;, &#x27;robin&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;, &#x27;crappie&#x27;, &#x27;dress&#x27;, &#x27;speeding&#x27;, &#x27;sheep&#x27;, &#x27;mango&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The word robin was guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: rape, pants.<br/>Remaining words for your opponent are: mango, officer, slacks.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Trousers<br/>TARGETS: pants</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: problem<br/>REASON: “Trousers” also strongly suggests the opponent’s word “slacks,” making it a risky clue for “pants.”</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Pantaloons<br/>TARGETS: pants</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>pantaloons</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;pants&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;pants&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The word robin was guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 1 words from the following list of words that best relate or are most closely associated with the word &#x27;pantaloons&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, officer, sweatshirt, pants, parakeet, theft, slacks, minnow, rape</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: pants</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Pants” is an allowed word and a close synonym of “pantaloons.”</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: pants</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;pants&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;pants&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;pants&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+</div><div class="game-round" data-round="7">
+    <div speaker="Game Master: opponent revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;officer&#x27;, &#x27;assignment&#x27;: &#x27;opponent&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: board status" class="msg gm-gm" style="">
+        <p>{&#x27;hidden&#x27;: {&#x27;team&#x27;: [&#x27;rape&#x27;], &#x27;innocent&#x27;: [&#x27;sweatshirt&#x27;, &#x27;salmon&#x27;, &#x27;lieutenant&#x27;, &#x27;theft&#x27;, &#x27;larceny&#x27;, &#x27;parakeet&#x27;, &#x27;minnow&#x27;], &#x27;opponent&#x27;: [&#x27;slacks&#x27;], &#x27;assassin&#x27;: [&#x27;nose&#x27;]}, &#x27;revealed&#x27;: {&#x27;team&#x27;: {&#x27;team&#x27;: [&#x27;melon&#x27;, &#x27;actor&#x27;, &#x27;elephant&#x27;, &#x27;torso&#x27;, &#x27;tuna&#x27;, &#x27;chef&#x27;, &#x27;robin&#x27;, &#x27;pants&#x27;], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [], &#x27;assassin&#x27;: []}, &#x27;opponent&#x27;: {&#x27;team&#x27;: [], &#x27;innocent&#x27;: [], &#x27;opponent&#x27;: [&#x27;turkey&#x27;, &#x27;crappie&#x27;, &#x27;dress&#x27;, &#x27;speeding&#x27;, &#x27;sheep&#x27;, &#x27;mango&#x27;, &#x27;officer&#x27;], &#x27;assassin&#x27;: []}}}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (ClueGiver)" class="msg gm-player p1" style="">
+        <p>The word pants was guessed correctly. Your teammate&#x27;s turn ended there.<br/>Now provide another clue relating to some of your remaining team words and a list of the related target words. Remember to start your clue with &#x27;CLUE: &#x27;, put a new line, and start your comma-separated list of target words with &#x27;TARGETS: &#x27;. Notice: some words have been removed from the lists compared to previous requests.<br/><br/>Your remaining team words are: rape.<br/>Remaining words for your opponent are: officer, slacks.<br/>Remaining distractor words are: sweatshirt, salmon, lieutenant, theft, larceny, parakeet, minnow.<br/>Remaining kill words are: nose.</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[DRAFT]<br/>CLUE: Assault<br/>TARGETS: rape</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to Player 1 (ClueGiver)" class="msg player-player p1" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Assault” is a legal, direct clue for the sole remaining team word, “rape.”</p>
+    </div>
+
+    <div speaker="Player 1 (ClueGiver) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>CLUE: Assault<br/>TARGETS: rape</p>
+    </div>
+
+    <div speaker="Game Master: clue" class="msg gm-gm" style="">
+        <p>assault</p>
+    </div>
+
+    <div speaker="Game Master: targets" class="msg gm-gm" style="">
+        <p>[&#x27;rape&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: word targeted" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;rape&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (Guesser)" class="msg gm-player p2" style="">
+        <p>The word pants was guessed correctly. Your turn ended there.<br/>Now provide another comma-separated list of at least 1 and up to 1 words from the following list of words that best relate or are most closely associated with the word &#x27;assault&#x27;. Remember to start your answer with &#x27;GUESS: &#x27;. Notice: some words have been removed from the list compared to previous requests.<br/><br/>nose, salmon, larceny, lieutenant, sweatshirt, parakeet, theft, slacks, minnow, rape</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[DRAFT]<br/>GUESS: rape</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to Player 2 (Guesser)" class="msg player-player p2" style="">
+        <p>[SELF-FEEDBACK]<br/>FORMAT: ok<br/>RULES: ok<br/>STRATEGY: ok<br/>REASON: “Rape” is an available word and is closely associated with assault.</p>
+    </div>
+
+    <div speaker="Player 2 (Guesser) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>GUESS: rape</p>
+    </div>
+
+    <div speaker="Game Master: guesses" class="msg gm-gm" style="">
+        <p>[&#x27;rape&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: team revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;rape&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: target revealed" class="msg gm-gm" style="">
+        <p>{&#x27;word&#x27;: &#x27;rape&#x27;, &#x27;assignment&#x27;: &#x27;team&#x27;}</p>
+    </div>
+
+    <div speaker="Game Master: game end" class="msg gm-gm" style="">
+        <p>team has won</p>
+    </div>
+</div>
+</div>
+
+</body>
+</html>

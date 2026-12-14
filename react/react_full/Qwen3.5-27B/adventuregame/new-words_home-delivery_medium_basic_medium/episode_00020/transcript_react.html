@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <style>
+        /* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */ 
+
+* {margin: 0; box-sizing: border-box;}
+
+body {
+  background-color: rgb(157, 152, 150);
+}
+
+.top-info {
+	text-align: center;
+	font: 1.25rem/1.5 sans-serif;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25em;
+	width: 80%;
+  max-width: 1200px;
+	margin: auto;
+	background: #3f3e3e;
+	color: #fff;
+}
+
+.chat {
+  --rad: 1.5rem;
+  --rad-sm: .3rem;
+  font: 1rem/1.5 sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 80%;
+  max-width: 1200px;
+  margin: auto;
+  background: #fff;
+}
+
+.msg {
+  position: relative;
+  padding: .6rem 1.2rem;
+  margin-inline: 1rem;
+  margin-block: 2rem;
+}
+
+.game-round {
+  padding: 1.5rem 0 1.5rem 0;
+  background-color: #f0f8ff; /* light background for content */
+  position: relative; /* Important to position the badge */
+  border-radius: 1rem;
+  margin: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+}
+
+/* Badge in top-right corner */
+.game-round::before {
+  content: "Round " attr(data-round);
+  position: absolute;
+  top: .35rem;
+  right: 1.5rem;
+  color: #c4c3c3;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* For fenced code/monospace blocks */
+pre {
+  background: #e0e0e0;
+  border-left: .2rem solid #f36d33;
+  border-radius: .2rem;
+  color: #666;
+  font-family: monospace;
+  line-height: 1.0;
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.5rem 0.2rem;
+}/* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */
+/* Player colors are assigned according to number of players */
+
+.msg.player-gm {
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
+  color: #fff;
+  margin-right: 30%;
+}
+
+.msg.gm-player {
+  border-radius: var(--rad) var(--rad-sm) var(--rad-sm) var(--rad);
+  background: #c4c3c3;
+  color: #0c0c0c;
+  margin-left: 30%;
+}
+
+.msg.gm-gm {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #f1f1f1;
+  color: #373636;
+  margin-left: 50%;
+  margin-right: 10%;
+  font-size: 0.8rem;
+}
+
+.msg.player-player {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #d4edda;
+  color: #155724;
+  margin-left: 10%;
+  margin-right: 30%;
+  font-size: 0.8rem;
+  border-left: 3px solid #28a745;
+}
+
+.msg::before {
+  left: 1rem;
+  content: attr(speaker);
+  font-size: 0.8rem;
+  position: absolute;
+  bottom: 100%;
+  color: #888;
+  white-space: nowrap;
+}.msg.player-gm.p1 { background: darkseagreen; }
+
+    </style>
+</head>
+<body>
+
+<br/>
+
+<div class="top-info">
+    <p>Interaction Transcript for game 'adventuregame', experiment 'new-words_home-delivery_medium_basic_medium', episode 3 with ReAct-Qwen3.5-27B.</p>
+</div>
+
+<br/>
+
+<div class="chat">
+<div class="game-round" data-round="0">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are playing a text adventure game. I will describe what you can perceive in the game. You write the single action you want to take in the game starting with &gt;. Only reply with an action.<br/>For example:<br/>&gt; open cupboard<br/><br/>In addition to common actions, you can ortid, enerk and alism.<br/><br/>Your goal for this game is: Put the delly in the thot, the plate on the micon and the penol on the table.<br/><br/>Once you have achieved your goal, write &quot;&gt; done&quot; to end the game.<br/><br/>You are in a ationee now. There are a delly, a pillow, a bed and a wardrobe. The delly is on the floor. The pillow is on the bed. The wardrobe is closed. There is a passage to a het here.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The current room contains the delly on the floor, which is the first item I need to move to the thot, so I should pick it up to begin fulfilling the goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; take delly</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 0</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;take&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.1724137931034483, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.16666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;ationee1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.16666666666666666}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="1">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The game rejected my &quot;take&quot; command, implying I must use one of the special verbs (ortid, enerk, or alism) to interact with the delly on the floor.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; ortid delly</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 1</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;take&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.1724137931034483, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.16666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;ationee1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.16666666666666666}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="2">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You take the delly. In your inventory you have a delly.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I have successfully picked up the delly, so my next step is to locate the thot to place it there, which likely requires exploring the passage to the het or checking the wardrobe.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go het</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 2</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;exit&#x27;, &#x27;het1&#x27;, &#x27;ationee1&#x27;], [&#x27;exit&#x27;, &#x27;het1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;on&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1floor1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;het1&#x27;], [&#x27;exit&#x27;, &#x27;het1&#x27;, &#x27;broomcloset1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 7, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.20689655172413793, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.3333333333333333, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;het1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.16666666666666666}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="3">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a het now. There is a potted plant. The potted plant is on the floor. There are passages to a ationee, a kitchen and a broom closet here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I am currently in the het with the delly in my inventory, but I do not see the thot here, so I need to explore the connected rooms like the kitchen or broom closet to find it.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 3</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;on&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1floor1&#x27;], [&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;closed&#x27;, &#x27;thot1&#x27;], [&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 10, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="4">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a ceoust, a plate and a thot. The plate is on the floor. The thot is closed. There are passages to a het, a pantry and a ousnee here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I have found the thot in the kitchen, so I should open it to place the delly inside as required by the goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; open thot</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 4</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;open&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;open&#x27;, &#x27;thot1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="5">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>The thot is now open. The thot is empty.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The thot is now open and empty, which means I can proceed to place the delly I am carrying inside it to complete the first part of my goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; put delly in thot</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 5</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;put&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="6">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The game rejected the standard &quot;put&quot; command, implying I must use one of the special verbs (ortid, enerk, or alism) to place the delly into the open thot.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; enerk delly in thot</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 6</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;put&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;], &#x27;turn_goal_score&#x27;: 1}</p>
+    </div>
+</div><div class="game-round" data-round="7">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You put the delly in the thot.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The delly is now successfully placed in the thot, so I need to return to the kitchen to pick up the plate and find the micon to place it on.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; take plate</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 7</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;take&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [[&#x27;in&#x27;, &#x27;delly1&#x27;, &#x27;thot1&#x27;]], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="8">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The game rejected the standard &quot;take&quot; command for the plate, implying I must use one of the special verbs (ortid, enerk, or alism) to pick it up, just as I did with the delly.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; ortid plate</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 8</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;take&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="9">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You take the plate. In your inventory you have a plate.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I have successfully picked up the plate, so I now need to locate the micon to place it on, which likely requires exploring the pantry or ousnee passages from the kitchen.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go pantry</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 9</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;exit&#x27;, &#x27;pantry1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;in&#x27;, &#x27;unalin1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;in&#x27;, &#x27;apple1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;closed&#x27;, &#x27;freezer1&#x27;], [&#x27;in&#x27;, &#x27;soriced1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;in&#x27;, &#x27;banana1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;in&#x27;, &#x27;fress1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;pantry1&#x27;], [&#x27;closed&#x27;, &#x27;refrigerator1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 17, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;pantry1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="10">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a pantry now. There are a freezer, a apple, a banana, a refrigerator, a soriced, a unalin and a fress. The freezer is closed. The apple is in the refrigerator. The banana is in the refrigerator. The refrigerator is closed. The soriced is in the refrigerator. The unalin is in the refrigerator. The fress is in the refrigerator. There is a passage to a kitchen here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The pantry does not contain the micon needed for the plate, so I must return to the kitchen to explore the remaining passage to the ousnee where the micon might be located.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 10</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;ationee1&#x27;, &#x27;pantry1&#x27;, &#x27;kitchen1&#x27;, &#x27;het1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.5}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="11">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a ceoust, a thot and a delly. The thot is open. The delly is in the thot. There are passages to a het, a pantry and a ousnee here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The kitchen description confirms the delly is safely in the thot, but the micon is not visible here, so I must explore the remaining passage to the ousnee to find it and place the plate.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go ousnee</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 11</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;exit&#x27;, &#x27;ousnee1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 8, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="12">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a ousnee now. There are a couch, a micon, a chair, a table and a shelf. There is a passage to a kitchen here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I have found the micon in the ousnee and am holding the plate, so I should place the plate on the micon to complete the second part of my goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; enerk plate on micon</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 12</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;put&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 1}</p>
+    </div>
+</div><div class="game-round" data-round="13">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You put the plate on the micon.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The plate is now successfully placed on the micon, so I need to return to the kitchen to find the penol and the table to complete the final part of the goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 13</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="14">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a ceoust, a thot and a delly. The thot is open. The delly is in the thot. There are passages to a het, a pantry and a ousnee here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The kitchen description does not list a penol or a table, implying I must search the other connected rooms like the pantry or ousnee to find the penol and the table to complete the final goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go ousnee</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 14</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="15">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a ousnee now. There are a couch, a micon, a chair, a table, a shelf and a plate. The plate is on the micon. There is a passage to a kitchen here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The ousnee contains the table needed for the final goal, but the penol is not listed in the room description, implying I must search the other connected rooms like the kitchen or pantry to locate it before I can place it on the table.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 15</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="16">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a ceoust, a thot and a delly. The thot is open. The delly is in the thot. There are passages to a het, a pantry and a ousnee here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The kitchen description lists a &quot;ceoust&quot; which is likely the &quot;penol&quot; I need to find, so I should attempt to pick it up using the special verb &quot;ortid&quot; to complete the final part of the goal.<br/><br/>&gt; ortid ceoust</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The kitchen description lists a &quot;ceoust&quot; which is likely the &quot;penol&quot; I need to find, so I should attempt to pick it up using the special verb &quot;ortid&quot; to complete the final part of the goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; ortid ceoust</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 16</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;resolution&#x27;, &#x27;fail_type&#x27;: &#x27;domain_trait_type_mismatch&#x27;, &#x27;arg&#x27;: {&#x27;failed_action_type&#x27;: &#x27;take&#x27;, &#x27;failed_parameter&#x27;: &#x27;ceoust&#x27;}, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [[&#x27;in&#x27;, &#x27;delly1&#x27;, &#x27;thot1&#x27;], [&#x27;on&#x27;, &#x27;plate1&#x27;, &#x27;micon1&#x27;]], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="17">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>Ceoust is not takeable.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The ceoust is not takeable, so I must search the remaining unexplored rooms like the pantry or the broom closet to find the penol.<br/><br/>&gt; go pantry</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The ceoust is not takeable, so I must search the remaining unexplored rooms like the pantry or the broom closet to find the penol.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go pantry</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 17</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;pantry1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="18">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a pantry now. There are a freezer, a apple, a banana, a refrigerator, a soriced, a unalin and a fress. The freezer is closed. The apple is in the refrigerator. The banana is in the refrigerator. The refrigerator is closed. The soriced is in the refrigerator. The unalin is in the refrigerator. The fress is in the refrigerator. There is a passage to a kitchen here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The pantry contains several items inside a closed refrigerator, and since the penol has not been found in the kitchen or ousnee, it is likely one of the items inside the refrigerator that I need to open and retrieve.<br/><br/>&gt; open refrigerator</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The pantry contains several items inside a closed refrigerator, and since the penol has not been found in the kitchen or ousnee, it is likely one of the items inside the refrigerator that I need to open and retrieve.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; open refrigerator</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 18</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;open&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;open&#x27;, &#x27;refrigerator1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="19">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>The refrigerator is now open. In the refrigerator there are a apple, a soriced, a banana, a unalin and a fress.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The refrigerator is now open and contains several items, but none of them are explicitly named &quot;penol,&quot; so I must check the remaining unexplored room, the broom closet, to find the penol.<br/><br/>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The refrigerator is now open and contains several items, but none of them are explicitly named &quot;penol,&quot; so I must check the remaining unexplored room, the broom closet, to find the penol.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 19</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="20">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a ceoust, a thot and a delly. The thot is open. The delly is in the thot. There are passages to a het, a pantry and a ousnee here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The kitchen description confirms the penol is not here, and since I have checked the pantry and ousnee without success, I must return to the het to access the broom closet which I have not yet explored.<br/><br/>&gt; go het</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The kitchen description confirms the penol is not here, and since I have checked the pantry and ousnee without success, I must return to the het to access the broom closet which I have not yet explored.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go het</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 20</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;het1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 1, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7241379310344828, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.8333333333333334, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8333333333333334}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="21">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a het now. There is a potted plant. The potted plant is on the floor. There are passages to a ationee, a kitchen and a broom closet here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The current room description confirms the presence of a passage to the broom closet, which is the only remaining unexplored location where the penol might be hidden.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go broom closet</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 21</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;exit&#x27;, &#x27;broomcloset1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;on&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1floor1&#x27;], [&#x27;on&#x27;, &#x27;penol1&#x27;, &#x27;broomcloset1floor1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 6, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="22">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a broom closet now. There are a catint and a penol. The catint is on the floor. The penol is on the floor. There is a passage to a het here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I have found the penol on the floor in the broom closet, so I need to pick it up using the special verb &quot;ortid&quot; before returning to the ousnee to place it on the table.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; ortid penol</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 22</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;take&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="23">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You take the penol. In your inventory you have a penol.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I have successfully picked up the penol in the broom closet, so I must now return to the ousnee where the table is located to place the penol on it and complete the final goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go het</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 23</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;het1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;het1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="24">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a het now. There is a potted plant. The potted plant is on the floor. There are passages to a ationee, a kitchen and a broom closet here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: I am currently in the het with the penol in my inventory, and since the table is located in the ousnee, I need to travel through the kitchen to reach the ousnee and place the penol on the table.<br/><br/>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: I am currently in the het with the penol in my inventory, and since the table is located in the ousnee, I need to travel through the kitchen to reach the ousnee and place the penol on the table.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 24</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="25">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a ceoust, a thot and a delly. The thot is open. The delly is in the thot. There are passages to a het, a pantry and a ousnee here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The game master confirms I am in the kitchen with the penol in my inventory and a passage to the ousnee where the table is located, implying I should move to the ousnee to place the penol on the table.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go ousnee</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 25</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="26">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a ousnee now. There are a couch, a micon, a chair, a table, a shelf and a plate. The plate is on the micon. There is a passage to a kitchen here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The game master confirms I am in the ousnee with the penol in my inventory and the table is present, implying I should now place the penol on the table to complete the final goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; enerk penol on table</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 26</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;put&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(penol1,table1)&#x27;, &#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 1}</p>
+    </div>
+
+    <div speaker="Game Master: adventure_finished" class="msg gm-gm" style="">
+        <p>[&#x27;on(penol1,table1)&#x27;, &#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;]</p>
+    </div>
+</div><div class="game-round" data-round="27">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You put the penol on the table.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The Game Master confirms the penol is now on the table, which means all three goals (delly in thot, plate on micon, penol on table) are complete, so I should end the game.<br/><br/>&gt; done</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms the penol is now on the table, which means all three goals (delly in thot, plate on micon, penol on table) are complete, so I should end the game.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; done</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 27</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;done&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;ceoust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;shelf1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;couch1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;catint1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;fress1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;chair1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;pillow1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;ationee1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;het1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;soriced1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;unalin1&#x27;, &#x27;pantry1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;pantry1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.7931034482758621, &#x27;visited_rooms&#x27;: [&#x27;kitchen1&#x27;, &#x27;broomcloset1&#x27;, &#x27;ationee1&#x27;, &#x27;het1&#x27;, &#x27;pantry1&#x27;, &#x27;ousnee1&#x27;], &#x27;visited_rooms_ratio&#x27;: 1.0, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;delly1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;micon1&#x27;, &#x27;ousnee1&#x27;], [&#x27;at&#x27;, &#x27;thot1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;penol1&#x27;, &#x27;ousnee1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 1.0}, &#x27;done_action&#x27;: True}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(penol1,table1)&#x27;, &#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+
+    <div speaker="Game Master: adventure_finished" class="msg gm-gm" style="">
+        <p>[&#x27;on(penol1,table1)&#x27;, &#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;]</p>
+    </div>
+
+    <div speaker="Game Master: model_done" class="msg gm-gm" style="">
+        <p>Model produced DONE action at turn 27, end episode.</p>
+    </div>
+
+    <div speaker="Game Master: game_result" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(penol1,table1)&#x27;, &#x27;in(delly1,thot1)&#x27;, &#x27;on(plate1,micon1)&#x27;], &#x27;game_successfully_finished&#x27;: True}</p>
+    </div>
+</div>
+</div>
+
+</body>
+</html>

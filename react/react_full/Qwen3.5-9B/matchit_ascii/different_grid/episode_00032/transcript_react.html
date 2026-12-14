@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <style>
+        /* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */ 
+
+* {margin: 0; box-sizing: border-box;}
+
+body {
+  background-color: rgb(157, 152, 150);
+}
+
+.top-info {
+	text-align: center;
+	font: 1.25rem/1.5 sans-serif;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25em;
+	width: 80%;
+  max-width: 1200px;
+	margin: auto;
+	background: #3f3e3e;
+	color: #fff;
+}
+
+.chat {
+  --rad: 1.5rem;
+  --rad-sm: .3rem;
+  font: 1rem/1.5 sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 80%;
+  max-width: 1200px;
+  margin: auto;
+  background: #fff;
+}
+
+.msg {
+  position: relative;
+  padding: .6rem 1.2rem;
+  margin-inline: 1rem;
+  margin-block: 2rem;
+}
+
+.game-round {
+  padding: 1.5rem 0 1.5rem 0;
+  background-color: #f0f8ff; /* light background for content */
+  position: relative; /* Important to position the badge */
+  border-radius: 1rem;
+  margin: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+}
+
+/* Badge in top-right corner */
+.game-round::before {
+  content: "Round " attr(data-round);
+  position: absolute;
+  top: .35rem;
+  right: 1.5rem;
+  color: #c4c3c3;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* For fenced code/monospace blocks */
+pre {
+  background: #e0e0e0;
+  border-left: .2rem solid #f36d33;
+  border-radius: .2rem;
+  color: #666;
+  font-family: monospace;
+  line-height: 1.0;
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.5rem 0.2rem;
+}/* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */
+
+.msg.player-gm.p1 {
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
+  background: #f39109;
+  color: #fff;
+  margin-right: 40%;
+}
+
+.msg.player-gm.p2 {
+  border-radius: var(--rad) var(--rad-sm) var(--rad-sm) var(--rad);
+  background: #874aaf;
+  color: #fff;
+  margin-left: 40%;
+}
+.msg.player-gm::before {
+  right: 1rem;
+}
+
+.msg.gm-player {
+  background: #c4c3c3;
+  color: #0c0c0c;
+}
+
+.msg.gm-player.p1 {
+  border-radius: var(--rad) var(--rad-sm) var(--rad-sm) var(--rad);
+  margin-right: 20%;
+  margin-left: 10%;
+}
+
+.msg.gm-player.p2 {
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
+  margin-right: 10%;
+  margin-left: 20%;
+}
+
+.msg.player-player.p1 {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #d4edda;
+  color: #155724;
+  margin-right: 40%;
+  font-size: 0.8rem;
+  border-left: 3px solid #28a745;
+}
+
+.msg.player-player.p2 {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #d4edda;
+  color: #155724;
+  margin-left: 40%;
+  font-size: 0.8rem;
+  border-right: 3px solid #28a745;
+}
+
+.msg.gm-gm {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #f1f1f1;
+  color: #373636;
+  margin-left: 20%;
+  margin-right: 20%;
+  font-size: 0.8rem;
+
+}
+
+/* speaker labels */
+
+.msg::before {
+  content: attr(speaker);
+  font-size: 0.8rem;
+  position: absolute;
+  bottom: 100%;
+  color: #888;
+  white-space: nowrap;
+
+}
+
+/* Message info displayed on the right for GM to Player 1 */
+.msg.gm-player.a::before {
+  right: 1rem;
+}
+
+/* All other cases: message info on the left */
+.msg.player-gm.a::before, .msg.gm-player.b::before, .msg.gm-gm::before {
+  left: 1rem;
+}
+    </style>
+</head>
+<body>
+
+<br/>
+
+<div class="top-info">
+    <p>Interaction Transcript for game 'matchit_ascii', experiment 'different_grid', episode 1 with ReAct-Qwen3.5-9B.</p>
+</div>
+
+<br/>
+
+<div class="chat">
+<div class="game-round" data-round="0">
+    <div speaker="GM (Game Master) to Player 1 (MatchItPlayer)" class="msg gm-player p1" style="">
+        <p>You are participating in a collaborative guessing game.<br/>The goal is to find out whether this grid and another picture only I can see, are the same.<br/>Please describe your grid first. Then, I will provide my description and we can ask each other questions about the grids to figure out whether they are the same. Now start your short grid description with &quot;DESCRIPTION:&quot; followed by the description. Do not add anything else. This is your grid:<br/>X ▢ ▢ ▢ X<br/>X ▢ ▢ ▢ X<br/>X X X X X<br/>X ▢ ▢ ▢ X<br/>X ▢ ▢ ▢ X</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>DESCRIPTION:<br/>X ▢ ▢ ▢ X<br/>X ▢ ▢ ▢ X<br/>X X X X X<br/>X ▢ ▢ ▢ X<br/>X ▢ ▢ ▢ X<br/><br/>think: The Game Master has provided a clear textual representation of my grid, which consists of a 5x5 pattern with &#x27;X&#x27; forming a border and a horizontal line in the middle, while the remaining cells are empty squares, establishing the baseline for comparison.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT UNLABELLED]<br/>DESCRIPTION:</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: DESCRIPTION:</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>DESCRIPTION: A 5x5 grid with &#x27;X&#x27; forming a hollow square border and a solid horizontal line of &#x27;X&#x27;s across the middle row. The remaining cells are empty squares.</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (MatchItPlayer)" class="msg gm-player p2" style="">
+        <p>You are participating in a collaborative guessing game.<br/>The goal is to find out whether this grid and another picture only I can see, are the same.<br/>Please describe your grid first. Then, I will provide my description and we can ask each other questions about the grids to figure out whether they are the same. Now start your short grid description with &quot;DESCRIPTION:&quot; followed by the description. Do not add anything else. This is your grid:<br/>▢ ▢ ▢ ▢ ▢<br/>▢ X X X X<br/>▢ ▢ ▢ X X<br/>▢ X X X X<br/>▢ ▢ ▢ ▢ ▢</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT CUT]<br/>DESCRIPTION:<br/>▢ ▢ ▢ ▢ ▢<br/>▢ X X X X<br/>▢ ▢ ▢ X X<br/>▢ X X X X<br/>▢ ▢ ▢ ▢ ▢<br/><br/>think: The Game Master has provided a clear grid description with specific patterns of empty and filled cells, which I have now recorded to prepare for comparing it with their description in the next turn.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT UNLABELLED]<br/>DESCRIPTION:</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT]<br/>think: DESCRIPTION:</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>DESCRIPTION:<br/>Row 1: All empty.<br/>Row 2: First empty, then four Xs.<br/>Row 3: First three empty, then two Xs.<br/>Row 4: First empty, then four Xs.<br/>Row 5: All empty.</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (MatchItPlayer)" class="msg gm-player p2" style="">
+        <p>This is my DESCRIPTION: A 5x5 grid with &#x27;X&#x27; forming a hollow square border and a solid horizontal line of &#x27;X&#x27;s across the middle row. The remaining cells are empty squares.<br/>Now ask a question in order to find out new aspects of my grid that may be different to your grid. Start with &quot;QUESTION:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT CUT]<br/>think: The user describes a hollow square border with a solid middle row, which contradicts my grid&#x27;s specific pattern of Xs in rows 2 and 4 and a partial row in row 3, so I need to ask if my grid has a continuous border or if the Xs in row 3 are actually part of a larger shape.<br/>QUESTION: Does your grid have a continuous border of &#x27;X&#x27;s around the entire 5x5 perimeter, or are there empty cells in the outer rows and columns?</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT]<br/>think: The user describes a hollow square border with a solid middle row, which contradicts my grid&#x27;s specific pattern of Xs in rows 2 and 4 and a partial row in row 3, so I need to ask if my grid has a continuous border or if the Xs in row 3 are actually part of a larger shape.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>QUESTION: Does your grid have a continuous border of &#x27;X&#x27;s around the entire 5x5 perimeter, or are the top and bottom rows completely empty like in my grid?</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+</div><div class="game-round" data-round="1">
+    <div speaker="GM (Game Master) to Player 1 (MatchItPlayer)" class="msg gm-player p1" style="">
+        <p>This is my DESCRIPTION:<br/>Row 1: All empty.<br/>Row 2: First empty, then four Xs.<br/>Row 3: First three empty, then two Xs.<br/>Row 4: First empty, then four Xs.<br/>Row 5: All empty.<br/>QUESTION: Does your grid have a continuous border of &#x27;X&#x27;s around the entire 5x5 perimeter, or are the top and bottom rows completely empty like in my grid? Start your answer with &quot;ANSWER:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s grid description indicates a completely different pattern with empty top and bottom rows and scattered Xs, whereas my grid has a solid border of Xs and a middle row of Xs, so the grids are definitely not the same, and I should confirm the difference regarding the border.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>ANSWER: My grid has a continuous border of &#x27;X&#x27;s around the entire 5x5 perimeter, while your grid has empty top and bottom rows.</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (MatchItPlayer)" class="msg gm-player p1" style="">
+        <p>Now ask a question in order to find out new aspects of my grid that may be different to your grid. Start with &quot;QUESTION:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s grid has empty top and bottom rows and scattered Xs in the middle, which is completely different from my grid&#x27;s solid border and middle row, so I need to ask a question about the specific arrangement of Xs in the middle rows to confirm the difference.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>QUESTION: In your grid, do the &#x27;X&#x27;s in the middle three rows form a solid block of 5 &#x27;X&#x27;s in the center column, or are they arranged differently?</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (MatchItPlayer)" class="msg gm-player p2" style="">
+        <p>ANSWER: My grid has a continuous border of &#x27;X&#x27;s around the entire 5x5 perimeter, while your grid has empty top and bottom rows.<br/>QUESTION: In your grid, do the &#x27;X&#x27;s in the middle three rows form a solid block of 5 &#x27;X&#x27;s in the center column, or are they arranged differently? Start your answer with &quot;ANSWER:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s answer confirms their grid has a continuous border, which is different from my grid&#x27;s empty top and bottom rows, indicating the grids are likely not the same, and I should now ask about the specific arrangement of Xs in the middle rows to further verify the differences.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>ANSWER: In my grid, the &#x27;X&#x27;s in the middle three rows are not a solid block in the center column; Row 2 has four Xs starting from the second column, Row 3 has two Xs at the end, and Row 4 has four Xs starting from the second column.</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (MatchItPlayer)" class="msg gm-player p2" style="">
+        <p>Now ask a question in order to find out new aspects of my grid that may be different to your grid. Start with &quot;QUESTION:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s description of a continuous border and a solid middle row fundamentally contradicts my grid&#x27;s empty top/bottom rows and specific row patterns, confirming the grids are different, so I should ask a final clarifying question about the middle row&#x27;s exact composition to solidify this conclusion before the game ends.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>QUESTION: Does the solid horizontal line of &#x27;X&#x27;s in your middle row span the entire width of the grid (5 &#x27;X&#x27;s), or is it shorter?</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+</div><div class="game-round" data-round="2">
+    <div speaker="GM (Game Master) to Player 1 (MatchItPlayer)" class="msg gm-player p1" style="">
+        <p>ANSWER: In my grid, the &#x27;X&#x27;s in the middle three rows are not a solid block in the center column; Row 2 has four Xs starting from the second column, Row 3 has two Xs at the end, and Row 4 has four Xs starting from the second column.<br/>QUESTION: Does the solid horizontal line of &#x27;X&#x27;s in your middle row span the entire width of the grid (5 &#x27;X&#x27;s), or is it shorter? Start your answer with &quot;ANSWER:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The user&#x27;s grid has a completely different pattern with empty top and bottom rows and scattered Xs in the middle, whereas my grid has a solid border of Xs and a middle row of Xs, so the grids are definitely not the same, and I should confirm the difference regarding the border.<br/><br/>ANSWER: My grid has a continuous border of &#x27;X&#x27;s around the entire 5x5 perimeter, while your grid has empty top and bottom rows.<br/><br/>QUESTION: In your grid, do the &#x27;X&#x27;s in the middle three rows form a solid block of 5 &#x27;X&#x27;s in the center column, or are they arranged differently?</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s grid has a completely different pattern with empty top and bottom rows and scattered Xs in the middle, whereas my grid has a solid border of Xs and a middle row of Xs, so the grids are definitely not the same, and I should confirm the difference regarding the border.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>ANSWER: The solid horizontal line of &#x27;X&#x27;s in my middle row spans the entire width of the grid (5 &#x27;X&#x27;s).</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 1 (MatchItPlayer)" class="msg gm-player p1" style="">
+        <p>Now ask a question in order to find out new aspects of my grid that may be different to your grid. Start with &quot;QUESTION:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The user has confirmed that their middle rows do not form a solid block and that my middle row spans the entire width, which further confirms our grids are different, so I need to ask another question to verify the specific pattern of Xs in their grid to ensure I have a complete picture before concluding they are not the same.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>QUESTION: Do the &#x27;X&#x27;s in your grid form any vertical lines or columns, or are they only arranged in the specific rows you described?</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (MatchItPlayer)" class="msg gm-player p2" style="">
+        <p>ANSWER: The solid horizontal line of &#x27;X&#x27;s in my middle row spans the entire width of the grid (5 &#x27;X&#x27;s).<br/>QUESTION: Do the &#x27;X&#x27;s in your grid form any vertical lines or columns, or are they only arranged in the specific rows you described? Start your answer with &quot;ANSWER:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s grid has a continuous border and a full middle row of Xs, which completely contradicts my grid&#x27;s empty top and bottom rows and specific row patterns, confirming the grids are definitely not the same, so I should now ask a final question to close out the comparison or simply state the conclusion if the game allows.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>ANSWER: No, the &#x27;X&#x27;s in my grid do not form any vertical lines or columns; they are arranged only in the specific rows I described earlier.</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+
+    <div speaker="GM (Game Master) to Player 2 (MatchItPlayer)" class="msg gm-player p2" style="">
+        <p>Now ask a question in order to find out new aspects of my grid that may be different to your grid. Start with &quot;QUESTION:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT CUT]<br/>think: The user&#x27;s grid has a continuous border and a full middle row of Xs, which completely contradicts my grid&#x27;s empty top and bottom rows and specific row patterns, confirming the grids are definitely not the same, so I should now ask a final question to close out the comparison or simply state the conclusion if the game allows.<br/><br/>QUESTION: Do the &#x27;X&#x27;s in your grid form any vertical lines or columns, or are they only arranged in the specific rows you described?</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to Player 2 (MatchItPlayer)" class="msg player-player p2" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s grid has a continuous border and a full middle row of Xs, which completely contradicts my grid&#x27;s empty top and bottom rows and specific row patterns, confirming the grids are definitely not the same, so I should now ask a final question to close out the comparison or simply state the conclusion if the game allows.</p>
+    </div>
+
+    <div speaker="Player 2 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p2" style="">
+        <p>QUESTION: Are the &#x27;X&#x27;s in your grid connected to each other horizontally and vertically to form a single continuous shape, or are there any isolated &#x27;X&#x27;s?</p>
+    </div>
+
+    <div speaker="Game Master: valid format" class="msg gm-gm" style="">
+        <p>continue</p>
+    </div>
+</div><div class="game-round" data-round="3">
+    <div speaker="GM (Game Master) to Player 1 (MatchItPlayer)" class="msg gm-player p1" style="">
+        <p>ANSWER: No, the &#x27;X&#x27;s in my grid do not form any vertical lines or columns; they are arranged only in the specific rows I described earlier.<br/>QUESTION: Are the &#x27;X&#x27;s in your grid connected to each other horizontally and vertically to form a single continuous shape, or are there any isolated &#x27;X&#x27;s? Start your answer with &quot;ANSWER:&quot; and do not add anything else.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to Player 1 (MatchItPlayer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The user&#x27;s grid has no vertical lines or columns and the Xs are only in specific rows, which confirms it is completely different from my grid that has a solid border and a full middle row, so I should now ask a final clarifying question about the connectivity or specific positions of the Xs in their grid to solidify the difference before concluding the game.</p>
+    </div>
+
+    <div speaker="Player 1 (MatchItPlayer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>QUESTION: Do the &#x27;X&#x27;s in your grid form a single connected shape, or are there any isolated &#x27;X&#x27;s?</p>
+    </div>
+
+    <div speaker="Game Master: invalid format" class="msg gm-gm" style="">
+        <p>abort, first word: QUESTION:, but expected ANSWER:</p>
+    </div>
+</div>
+</div>
+
+</body>
+</html>

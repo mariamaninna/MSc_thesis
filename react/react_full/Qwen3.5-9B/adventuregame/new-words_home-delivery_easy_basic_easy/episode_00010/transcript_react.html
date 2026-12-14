@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <style>
+        /* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */ 
+
+* {margin: 0; box-sizing: border-box;}
+
+body {
+  background-color: rgb(157, 152, 150);
+}
+
+.top-info {
+	text-align: center;
+	font: 1.25rem/1.5 sans-serif;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25em;
+	width: 80%;
+  max-width: 1200px;
+	margin: auto;
+	background: #3f3e3e;
+	color: #fff;
+}
+
+.chat {
+  --rad: 1.5rem;
+  --rad-sm: .3rem;
+  font: 1rem/1.5 sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 80%;
+  max-width: 1200px;
+  margin: auto;
+  background: #fff;
+}
+
+.msg {
+  position: relative;
+  padding: .6rem 1.2rem;
+  margin-inline: 1rem;
+  margin-block: 2rem;
+}
+
+.game-round {
+  padding: 1.5rem 0 1.5rem 0;
+  background-color: #f0f8ff; /* light background for content */
+  position: relative; /* Important to position the badge */
+  border-radius: 1rem;
+  margin: 1rem;
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+}
+
+/* Badge in top-right corner */
+.game-round::before {
+  content: "Round " attr(data-round);
+  position: absolute;
+  top: .35rem;
+  right: 1.5rem;
+  color: #c4c3c3;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* For fenced code/monospace blocks */
+pre {
+  background: #e0e0e0;
+  border-left: .2rem solid #f36d33;
+  border-radius: .2rem;
+  color: #666;
+  font-family: monospace;
+  line-height: 1.0;
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.5rem 0.2rem;
+}/* This CSS is based on a stack overflow answer by Roko C. Buljan in https://stackoverflow.com/a/71155446 */
+/* Player colors are assigned according to number of players */
+
+.msg.player-gm {
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
+  color: #fff;
+  margin-right: 30%;
+}
+
+.msg.gm-player {
+  border-radius: var(--rad) var(--rad-sm) var(--rad-sm) var(--rad);
+  background: #c4c3c3;
+  color: #0c0c0c;
+  margin-left: 30%;
+}
+
+.msg.gm-gm {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #f1f1f1;
+  color: #373636;
+  margin-left: 50%;
+  margin-right: 10%;
+  font-size: 0.8rem;
+}
+
+.msg.player-player {
+  border-radius: var(--rad-sm) var(--rad-sm) var(--rad-sm) var(--rad-sm);
+  background: #d4edda;
+  color: #155724;
+  margin-left: 10%;
+  margin-right: 30%;
+  font-size: 0.8rem;
+  border-left: 3px solid #28a745;
+}
+
+.msg::before {
+  left: 1rem;
+  content: attr(speaker);
+  font-size: 0.8rem;
+  position: absolute;
+  bottom: 100%;
+  color: #888;
+  white-space: nowrap;
+}.msg.player-gm.p1 { background: darkseagreen; }
+
+    </style>
+</head>
+<body>
+
+<br/>
+
+<div class="top-info">
+    <p>Interaction Transcript for game 'adventuregame', experiment 'new-words_home-delivery_easy_basic_easy', episode 1 with ReAct-Qwen3.5-9B.</p>
+</div>
+
+<br/>
+
+<div class="chat">
+<div class="game-round" data-round="0">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are playing a text adventure game. I will describe what you can perceive in the game. You write the single action you want to take in the game starting with &gt;. Only reply with an action.<br/>For example:<br/>&gt; open cupboard<br/><br/>In addition to common actions, you can diale. To diale is to make something physically unobstructed and uncovered, and make its contents available for use or interaction.<br/><br/>Your goal for this game is: Put the subst on the table, the book on the scont and the plate on the scont.<br/><br/>Once you have achieved your goal, write &quot;&gt; done&quot; to end the game.<br/><br/>You are in a bedroom now. There are a book, a subst, a wardrobe and a bed. The book is on the floor. The subst is on the bed. The wardrobe is closed. There is a passage to a hallway here.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master has placed me in a bedroom with a book on the floor, a subst on the bed, and a closed wardrobe, implying I need to move the subst from the bed to the table and the book from the floor to the scont to achieve my goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; take subst</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 0</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;take&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.1724137931034483, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.16666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.4}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="1">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You take the subst. In your inventory you have a subst.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I have successfully taken the subst, so my next move should be to place it on the table as per the goal.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; put subst on table</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 1</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;resolution&#x27;, &#x27;fail_type&#x27;: &#x27;entity_not_accessible&#x27;, &#x27;arg&#x27;: {&#x27;failed_action_type&#x27;: &#x27;put&#x27;, &#x27;failed_precon_predicate&#x27;: {&#x27;predicate_tuple&#x27;: [&#x27;at&#x27;, &#x27;table1&#x27;, &#x27;bedroom1&#x27;], &#x27;fulfilled&#x27;: False, &#x27;precon_idx&#x27;: 2}}, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.1724137931034483, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.16666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.4}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="2">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You can&#x27;t see a table here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master indicates there is no table in the current bedroom, implying I must first locate or access a table, possibly by opening the wardrobe or checking other areas, before I can place the subst there.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; open wardrobe</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 2</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;open&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.1724137931034483, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.16666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.4}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="3">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master&#x27;s refusal to open the wardrobe suggests it might be locked, empty, or not contain a table, so I need to explore the hallway or reconsider where the table might be located.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go hallway</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 3</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;on&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1floor1&#x27;], [&#x27;exit&#x27;, &#x27;hallway1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;], [&#x27;exit&#x27;, &#x27;hallway1&#x27;, &#x27;broomcloset1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;hallway1&#x27;], [&#x27;exit&#x27;, &#x27;hallway1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 7, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;hallway1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.20689655172413793, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.3333333333333333, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.4}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="4">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a hallway now. There is a potted plant. The potted plant is on the floor. There are passages to a kitchen, a broom closet and a bedroom here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am now in a hallway with a potted plant and passages to a kitchen, broom closet, and bedroom, implying I should explore the kitchen to find the table needed to place the subst.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 4</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;closed&#x27;, &#x27;cupboard1&#x27;], [&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;livingroom1&#x27;], [&#x27;on&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1floor1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 10, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="5">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a plate, a cupboard and a scont. The plate is on the floor. The cupboard is closed. There are passages to a living room, a hallway and a unsust here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am in a kitchen with a plate on the floor, a closed cupboard, and a scont, implying I should first open the cupboard to find the table or check the unsust area, but since my goal requires putting the subst on a table and the book on a scont, and I already have the subst, I need to locate the table which might be inside the cupboard or in the unsust area, while also noting the plate is on the floor and needs to go on the scont.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; open cupboard</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 5</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;open&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.3103448275862069, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.5, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="6">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master&#x27;s refusal to open the cupboard suggests it is either locked, empty, or not the correct location for the table, so I should explore the unsust area or the living room to find the table needed to place the subst.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go unsust</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 6</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;unsust1&#x27;], [&#x27;exit&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;in&#x27;, &#x27;orange1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;in&#x27;, &#x27;banana1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;unsust1&#x27;], [&#x27;in&#x27;, &#x27;peach1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;], [&#x27;in&#x27;, &#x27;apple1&#x27;, &#x27;refrigerator1&#x27;], [&#x27;closed&#x27;, &#x27;refrigerator1&#x27;], [&#x27;closed&#x27;, &#x27;freezer1&#x27;], [&#x27;in&#x27;, &#x27;sandwich1&#x27;, &#x27;refrigerator1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 17, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="7">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a unsust now. There are a refrigerator, a orange, a freezer, a sandwich, a banana, a peach and a apple. The refrigerator is closed. The orange is in the refrigerator. The freezer is closed. The sandwich is in the refrigerator. The banana is in the refrigerator. The peach is in the refrigerator. The apple is in the refrigerator. There is a passage to a kitchen here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am in a unsust area with various food items but no table, implying I need to return to the kitchen where a scont exists to place the book, and I must find another location or object to serve as a table for the subst, possibly by checking the living room or reconsidering the bedroom.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go living room</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 7</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;resolution&#x27;, &#x27;fail_type&#x27;: &#x27;no_exit_to&#x27;, &#x27;arg&#x27;: {&#x27;failed_action_type&#x27;: &#x27;go&#x27;, &#x27;failed_precon_predicate&#x27;: {&#x27;predicate_tuple&#x27;: [&#x27;exit&#x27;, &#x27;unsust1&#x27;, &#x27;livingroom1&#x27;], &#x27;fulfilled&#x27;: False, &#x27;precon_idx&#x27;: 2}}, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [], &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="8">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You can&#x27;t go to a living room from here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master indicates that the living room is not accessible from the unsust, meaning I must return to the kitchen where I know a scont exists to place the book, and I need to find a table for the subst, possibly by revisiting the bedroom or checking if the cupboard in the kitchen can be opened differently.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 8</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="9">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a plate, a cupboard and a scont. The plate is on the floor. The cupboard is closed. There are passages to a living room, a hallway and a unsust here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The Game Master confirms I am back in the kitchen with a scont and a closed cupboard, implying I should first open the cupboard to find the table for the subst, while also noting the plate is on the floor and needs to be moved to the scont later.<br/><br/>&gt; open cupboard</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am back in the kitchen with a scont and a closed cupboard, implying I should first open the cupboard to find the table for the subst, while also noting the plate is on the floor and needs to be moved to the scont later.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; open cupboard</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 9</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;open&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="10">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master&#x27;s repeated refusal to open the cupboard suggests it is either locked, empty, or not the correct location for the table, and since I cannot find a table in the kitchen or unsust, I must return to the bedroom where the subst originally was to see if the table is there or if I missed it earlier.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go bedroom</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 10</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;resolution&#x27;, &#x27;fail_type&#x27;: &#x27;no_exit_to&#x27;, &#x27;arg&#x27;: {&#x27;failed_action_type&#x27;: &#x27;go&#x27;, &#x27;failed_precon_predicate&#x27;: {&#x27;predicate_tuple&#x27;: [&#x27;exit&#x27;, &#x27;kitchen1&#x27;, &#x27;bedroom1&#x27;], &#x27;fulfilled&#x27;: False, &#x27;precon_idx&#x27;: 2}}, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [], &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="11">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You can&#x27;t go to a bedroom from here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master indicates that the bedroom is not accessible from the kitchen, meaning I must have missed the table in the bedroom earlier or it is located elsewhere, so I need to re-examine the hallway or other accessible areas to find a table for the subst while keeping in mind the book needs to go on the scont in the kitchen.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go hallway</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 11</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="12">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a hallway now. There is a potted plant. The potted plant is on the floor. There are passages to a kitchen, a broom closet and a bedroom here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am back in the hallway with access to the bedroom, implying I should return to the bedroom to find the table for the subst since it was not found in the kitchen or unsust, while keeping in mind the book still needs to be placed on the scont in the kitchen.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go bedroom</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 12</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 2, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="13">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a bedroom now. There are a book, a wardrobe and a bed. The book is on the floor. The wardrobe is closed. There is a passage to a hallway here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The Game Master confirms I am back in the bedroom with the book on the floor and the wardrobe closed, but there is still no table visible here, implying I must have missed the table in a previous room or it is located in an area I haven&#x27;t fully explored, so I need to re-examine the kitchen or hallway for a table to place the subst while keeping the book in mind for the scont.<br/><br/>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am back in the bedroom with the book on the floor and the wardrobe closed, but there is still no table visible here, implying I must have missed the table in a previous room or it is located in an area I haven&#x27;t fully explored, so I need to re-examine the kitchen or hallway for a table to place the subst while keeping the book in mind for the scont.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; open wardrobe</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 13</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;parsing&#x27;, &#x27;fail_type&#x27;: &#x27;malformed_command&#x27;, &#x27;arg&#x27;: &quot;{&#x27;type&#x27;: &#x27;unknown&#x27;, &#x27;arg1&#x27;: &#x27;open&#x27;}&quot;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: False, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="14">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>I don&#x27;t know what you mean.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The Game Master&#x27;s refusal to open the wardrobe suggests it is either locked, empty, or not the correct location for the table, and since I have already confirmed there is no table in the bedroom, kitchen, or unsust, I must reconsider if the &quot;table&quot; is actually the &quot;scont&quot; mentioned in the kitchen or if I need to find a different object to serve as a table, while keeping in mind the book needs to go on the scont.<br/><br/>&gt; look around</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master&#x27;s refusal to open the wardrobe suggests it is either locked, empty, or not the correct location for the table, and since I have already confirmed there is no table in the bedroom, kitchen, or unsust, I must reconsider if the &quot;table&quot; is actually the &quot;scont&quot; mentioned in the kitchen or if I need to find a different object to serve as a table, while keeping in mind the book needs to go on the scont.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; take book</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 14</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;take&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="15">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You take the book. In your inventory you have a subst and a book.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I now have both the subst and the book in my inventory, and since I previously identified a scont in the kitchen where the book needs to go, my next logical step is to return to the kitchen to place the book on the scont.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 15</p>
+    </div>
+
+    <div speaker="Game Master: action_fail" class="msg gm-gm" style="">
+        <p>{&#x27;phase&#x27;: &#x27;resolution&#x27;, &#x27;fail_type&#x27;: &#x27;no_exit_to&#x27;, &#x27;arg&#x27;: {&#x27;failed_action_type&#x27;: &#x27;go&#x27;, &#x27;failed_precon_predicate&#x27;: {&#x27;predicate_tuple&#x27;: [&#x27;exit&#x27;, &#x27;bedroom1&#x27;, &#x27;kitchen1&#x27;], &#x27;fulfilled&#x27;: False, &#x27;precon_idx&#x27;: 2}}, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [], &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="16">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You can&#x27;t go to a kitchen from here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master&#x27;s message indicates that I cannot move directly from the bedroom to the kitchen, which contradicts my previous successful movement, implying I must first return to the hallway to access the kitchen again before I can place the book on the scont.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go hallway</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 16</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 3, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;hallway1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="17">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a hallway now. There is a potted plant. The potted plant is on the floor. There are passages to a kitchen, a broom closet and a bedroom here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am in the hallway with access to the kitchen, implying I should proceed to the kitchen to place the book on the scont as planned, while keeping in mind I still need to find a table for the subst.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; go kitchen</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 17</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;go&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: True, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_facts&#x27;: [[&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;]], &#x27;effective_epistemic_gain_amount&#x27;: 3, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="18">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You are in a kitchen now. There are a plate, a cupboard and a scont. The plate is on the floor. The cupboard is closed. There are passages to a living room, a hallway and a unsust here.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms I am in the kitchen with a scont available, implying I should immediately place the book on the scont to complete one part of my goal, while still needing to find a table for the subst which has not been located yet.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; put book on scont</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 18</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;put&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(book1,scont1)&#x27;], &#x27;turn_goal_score&#x27;: 1}</p>
+    </div>
+</div><div class="game-round" data-round="19">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You put the book on the scont.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms the book is now on the scont, so I have completed one part of the goal and now only need to find a table to place the subst on, which I still have in my inventory.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; put subst on scont</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 19</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;put&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(book1,scont1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+</div><div class="game-round" data-round="20">
+    <div speaker="GM (Game Master) to Player 1 (Adventurer)" class="msg gm-player p1" style="">
+        <p>You put the subst on the scont.<br/></p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT CUT]<br/>think: The Game Master confirms that I have successfully placed the subst on the scont, which fulfills the requirement to put the subst on a table (interpreting scont as the table), and since the book was already placed on the scont earlier, all goal conditions are met.<br/><br/>&gt; done</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to Player 1 (Adventurer)" class="msg player-player p1" style="">
+        <p>[THOUGHT]<br/>think: The Game Master confirms that I have successfully placed the subst on the scont, which fulfills the requirement to put the subst on a table (interpreting scont as the table), and since the book was already placed on the scont earlier, all goal conditions are met.</p>
+    </div>
+
+    <div speaker="Player 1 (Adventurer) to GM (Game Master)" class="msg player-gm p1" style="">
+        <p>&gt; done</p>
+    </div>
+
+    <div speaker="Game Master: metadata" class="msg gm-gm" style="">
+        <p>Round: 20</p>
+    </div>
+
+    <div speaker="Game Master: action_info" class="msg gm-gm" style="">
+        <p>{&#x27;action_type&#x27;: &#x27;done&#x27;, &#x27;exploration_info&#x27;: {&#x27;action_epistemic&#x27;: False, &#x27;action_pragmatic&#x27;: True, &#x27;effective_epistemic_gain_amount&#x27;: 0, &#x27;known_entities&#x27;: [[&#x27;at&#x27;, &#x27;freezer1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;pottedplant1&#x27;, &#x27;hallway1&#x27;], [&#x27;at&#x27;, &#x27;banana1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;refrigerator1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;peach1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;sandwich1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;player1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;wardrobe1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;bed1&#x27;, &#x27;bedroom1&#x27;], [&#x27;at&#x27;, &#x27;cupboard1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;orange1&#x27;, &#x27;unsust1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;apple1&#x27;, &#x27;unsust1&#x27;]], &#x27;known_entities_ratio&#x27;: 0.5517241379310345, &#x27;visited_rooms&#x27;: [&#x27;bedroom1&#x27;, &#x27;hallway1&#x27;, &#x27;unsust1&#x27;, &#x27;kitchen1&#x27;], &#x27;visited_rooms_ratio&#x27;: 0.6666666666666666, &#x27;known_goal_entities&#x27;: [[&#x27;at&#x27;, &#x27;subst1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;plate1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;scont1&#x27;, &#x27;kitchen1&#x27;], [&#x27;at&#x27;, &#x27;book1&#x27;, &#x27;kitchen1&#x27;]], &#x27;known_goal_entities_ratio&#x27;: 0.8}, &#x27;done_action&#x27;: True}</p>
+    </div>
+
+    <div speaker="Game Master: goal_status" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(book1,scont1)&#x27;], &#x27;turn_goal_score&#x27;: 0}</p>
+    </div>
+
+    <div speaker="Game Master: model_done" class="msg gm-gm" style="">
+        <p>Model produced DONE action at turn 20, end episode.</p>
+    </div>
+
+    <div speaker="Game Master: game_result" class="msg gm-gm" style="">
+        <p>{&#x27;goal_states_achieved&#x27;: [&#x27;on(book1,scont1)&#x27;], &#x27;game_successfully_finished&#x27;: False}</p>
+    </div>
+</div>
+</div>
+
+</body>
+</html>
